@@ -1,4 +1,4 @@
-# moot-script
+moot-script
 
 import time
 import tkinter as tk
@@ -15,13 +15,13 @@ def main():
         print("Установи Virtual Display Driver и включи режим 'Расширить экраны' (Win + P).")
         return
 
-    # Главный монитор (твой) и второй (виртуальный, для демки)
+    
     main_mon = next((m for m in monitors if m.is_primary), monitors[0])
     virt_mon = next((m for m in monitors if m != main_mon), monitors[1])
 
     root = tk.Tk()
     root.overrideredirect(True)
-    # Разворачиваем окно ровно на весь виртуальный монитор
+    
     root.geometry(f"{virt_mon.width}x{virt_mon.height}+{virt_mon.x}+{virt_mon.y}")
     root.attributes("-topmost", True)
 
@@ -51,7 +51,7 @@ def main():
             print("ЗАМОРОЗКА ВКЛЮЧЕНА! На Экране 2 теперь стоп-кадр.")
             return
 
-        # Захватываем главный экран и выводим на виртуальный
+        
         raw = sct.grab(capture_area)
         img = Image.frombytes("RGB", raw.size, raw.bgra, "raw", "BGRX")
         if img.size != (virt_mon.width, virt_mon.height):
@@ -61,11 +61,10 @@ def main():
         label.config(image=photo)
         label.image = photo
 
-        # Обновляем ~20 раз в секунду
+        
         root.after(50, update_frame)
 
     update_frame()
     root.mainloop()
-
 if __name__ == "__main__":
     main()
